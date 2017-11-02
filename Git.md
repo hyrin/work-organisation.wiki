@@ -69,7 +69,9 @@
         git push origin 4v1_develop
 
 При таком подходе в ветке 4v1_develop будет линейная последовательность коммитов.
-Наглядно вот тут https://webdevkin.ru/posts/raznoe/izuchaem-git-merge-vs-rebase-dlya-nachinayushhix
+>
+>Наглядно вот тут https://webdevkin.ru/posts/raznoe/izuchaem-git-merge-vs-rebase-dlya-nachinayushhix
+>
 Если ветка более не нужна, удаляем ветку
 
 Перенос комитов из ветки в ветку
