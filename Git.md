@@ -1,11 +1,17 @@
 # Порядок работы c Git'ом при разработке
 
 >Ветка master является основной.
+>
 >Данная ветка выливается на рабочий сайт клиента (прод/продакшн/бой). Все изменения в итоге сливаются в данную ветку.
+>
 >Данная ветка должны быть всегда рабочей!
+>
 >Активная разработка всегда ведется в отдельной ветке (например: master -> develop или master 4v1_develop). После окончания разработки и тестирования изменения сливаются в master ( на данном проекте это делают программисты конфаэль ).
+>
 >Мелкие правки могут вносится в нужную ветку без создания отдельной ветки и последующего мерджа.
+>
 >Разработка нового функционала или рефакторинг всегда выполняется в новой ветке склонированной от основной ветки в которой идет разработка (develop (4v1_develop) -> feature_1).
+>
 >После мерджа ненужные ветки нужно удалять.
 
 # Порядок работы с Git'ом
@@ -14,60 +20,77 @@
 
 2. Получаем доступ к репозиторию проекта (выдает тимлид, техдир)
 
-3. Клон проекта
-git clone git@gitlab.itech-group.ru:itech-group/zubr.git
+3. Добавление удаленного репозитория
 
-Переключение между ветками
-git checkout master
-git pull origin master --rebase
+        git remote add origin git@bitbucket.org:confaelteam/shop-bx17.git
 
-Добавляем изменения в репозиторий
+4. Переключение между ветками
+
+        git checkout master
+        git pull origin master --rebase
+
+5. Добавляем изменения в репозиторий
 5.1 Если это мелкие правки
 Шаги: вносим изменения в проект и добавляем изменения в репозиторий.
-git add .
-git commit -m "TEASHOP-236, fixed"
-git pull origin master --rebase
-git push origin master
+
+        git add .
+        git commit -m "Убираем хлебные крошки на странице 404"
+        git pull origin 4v1_develop
+        git push origin 4v1_develop
 
 5.2 Большой функционал
 5.2.1 Создаем новую ветку для нового функционала (перед этим должен быть выполнен п4).
-git checkout -b develop
+Убедимся что мы находимся в ветке 4v1_develop:
+
+        git branch
+
+После этого копируем ветку:
+
+        git checkout -b 4v1_new_pages
+
 5.2.2 Вносим изменения в проект.
-git add .
-git commit -m "PROJECT-100, интеграция детальной страницы товара"
-git pull origin develop --rebase
-git push origin develop
+
+        git add .
+        git commit -m "Интеграция детальной страницы товара"
+        git pull origin 4v1_new_pages
+        git push origin 4v1_new_pages
+
 Примечание:
 Периодически мониторим изменения в родительской ветке. Если в родительской версии есть изменения, то вносим эти изменения в свою ветку (перед этим выполнить п5.2.2)
-git rebase master
+
+        git rebase 4v1_develop
+
 И продолжаем работать с вашей веткой.
-После окончания разработки выполянем следующее:
-git rebase master
-git checkout master
-git merge develop
-git push origin master
-При таком подходе в ветке master будет линейная последовательность коммитов.
+После окончания разработки выполняем следующее:
+
+        git rebase 4v1_develop
+        git checkout 4v1_develop
+        git merge develop
+        git push origin 4v1_develop
+
+При таком подходе в ветке 4v1_develop будет линейная последовательность коммитов.
 Наглядно вот тут https://webdevkin.ru/posts/raznoe/izuchaem-git-merge-vs-rebase-dlya-nachinayushhix
 Если ветка более не нужна, удаляем ветку
-git branch -d develop
-git push origin :develop
 
 Перенос комитов из ветки в ветку
-Задача: необходимо перенести комит из одной ветку в другую.
+Задача: необходимо перенести коммит из одной ветку в другую.
 Шаги: 
 а. определяем хеш комита, который необходимо перенести (git log)
 б. переключаемся на ветку, в которую необходимо перенести комит, актуализируем (git pull) ветку и переносим комит:
-git checkout master
-git pull origin master --rebase
-git cherry-pick 4953c8efc014e63395746abbc1b5b3c7c44c45bb
-git push origin master
+
+        git checkout 4v1_develop
+        git pull origin 4v1_develop--rebase
+        git cherry-pick 4953c8efc014e63395746abbc1b5b3c7c44c45bb
+        git push origin 4v1_develop
 
 Удалить последний кривой комит из ветки
 Шаги: находим комит к которому нужно откатиться (git log), выполняем откат и пушим с форсом.
-git reset --hard 4953c8efc014e63395746abbc1b5b3c7c44c45bb
-git push origin master --force
+
+        git reset --hard 4953c8efc014e63395746abbc1b5b3c7c44c45bb
+        git push origin 4v1_develop--force
 
 Удаление ненужной ветки
-git branch -d develop
-git push origin :develop
+
+        git branch -d 4v1_new_pages
+        git push origin :4v1_new_pages
 
