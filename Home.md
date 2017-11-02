@@ -1,1 +1,3 @@
-Welcome to the bitrix-work-organisation wiki!
+Документация по организации коллективной работы программистов на Bitrix проектах.
+
+* [Git](/wiki/Git)
