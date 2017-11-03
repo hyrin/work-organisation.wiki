@@ -22,7 +22,7 @@
 
 3. Добавление удаленного репозитория
 
-        git remote add origin git@bitbucket.org:confaelteam/shop-bx17.git
+        git remote add origin git@bitbucket.org:name_repository.git
 
 4. Переключение между ветками
 
