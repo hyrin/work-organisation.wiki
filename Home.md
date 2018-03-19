@@ -1,11 +1,17 @@
-Документация по организации коллективной работы программистов на Bitrix проектах.
+# Документация по организации работы программистов.
 
-* [Необходимое ПО для локальной машины](/hyrin/bitrix-work-organisation/wiki/Необходимое-программное-обеспечение-для-локальной-машины)
-* [Шаги для разворачивания локальной версии проекта](/hyrin/bitrix-work-organisation/wiki/Шаги-для-разворачивания-локальной-версии-проекта)
-* [Git](/hyrin/bitrix-work-organisation/wiki/Git)
-* [Файл .gitignore](/hyrin/bitrix-work-organisation/wiki/Файл-.gitignore)
+## Bitrix
 
-Ссылки на обучение гиту
+* [Необходимое ПО для локальной машины (Windows)](/hyrin/work-organisation/wiki/Необходимое-программное-обеспечение-для-локальной-машины)
+* [Шаги для разворачивания локальной версии проекта](/hyrin/work-organisation/wiki/Шаги-для-разворачивания-локальной-версии-проекта)
+* [Файл .gitignore](/hyrin/work-organisation/wiki/Файл-.gitignore)
+
+## Git
+
+* [Git](/hyrin/work-organisation/wiki/Git)
+* [Git Rebase](/hyrin/work-organisation/wiki/Git-rebase)
+
+## Ссылки на обучение гиту
 
 * [GitHowTo](https://githowto.com/ru)
 * [LearnGitBranching](https://learngitbranching.js.org/)
