@@ -11,7 +11,8 @@
 * [Git](/hyrin/work-organisation/wiki/Git)
 * [Git Rebase](/hyrin/work-organisation/wiki/Git-rebase)
 
-## Ссылки на обучение гиту
+## Ссылки
 
 * [GitHowTo](https://githowto.com/ru)
 * [LearnGitBranching](https://learngitbranching.js.org/)
+* [Удачная модель ветвления для Git] (https://habrahabr.ru/post/106912/)
