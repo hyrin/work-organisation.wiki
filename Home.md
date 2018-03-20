@@ -15,4 +15,4 @@
 
 * [GitHowTo](https://githowto.com/ru)
 * [LearnGitBranching](https://learngitbranching.js.org/)
-* [Удачная модель ветвления для Git] (https://habrahabr.ru/post/106912/)
+* [Удачная модель ветвления для Git](https://habrahabr.ru/post/106912/)
